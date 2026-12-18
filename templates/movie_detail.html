@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block title %}{{ movie.title }} — Showtimes &amp; Booking{% endblock %}
+
+{% block extra_css %}
+<style>
+  .movie-hero {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 28px;
+    padding: 26px;
+    margin-bottom: 30px;
+  }
+
+  .movie-hero img {
+    width: 100%;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+
+  .city-pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .showtime-card {
+    padding: 20px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .price-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
+  @media (max-width: 760px) {
+    .movie-hero { grid-template-columns: 1fr; }
+    .movie-hero img { max-width: 240px; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="margin-bottom:16px;">
+  <a href="{{ url_for('movies_catalog') }}" style="color:var(--text-muted); font-size:0.9rem;">&larr; Back to Movies</a>
+</div>
+
+<section class="card movie-hero">
+  <img src="{{ movie.poster_url }}" alt="{{ movie.title }}" />
+  <div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+      <span class="badge badge-gold">&#9733; {{ movie.imdb_score }} IMDb</span>
+      <span class="badge badge-indigo">{{ movie.trailer_badge }}</span>
+      <span class="badge">{{ movie.rating }}</span>
+      <span class="badge">{{ movie.language }}</span>
+    </div>
+
+    <h1 style="font-size:2rem; font-weight:800; margin-bottom:8px;">{{ movie.title }}</h1>
+    <p style="color:var(--text-muted); font-size:0.94rem; margin-bottom:14px;">
+      {{ movie.genre }} &bull; {{ movie.duration_mins }} mins &bull; Release: {{ movie.release_date }}
+    </p>
+    <p style="color:#e2e8f0; margin-bottom:18px; max-width:720px;">{{ movie.synopsis }}</p>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; padding-top:14px; border-top:1px solid var(--border); font-size:0.9rem;">
+      <div><span style="color:var(--text-muted);">Director:</span> <strong>{{ movie.director }}</strong></div>
+      <div><span style="color:var(--text-muted);">Cast:</span> <strong>{{ movie.cast | join(', ') }}</strong></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+    <h2 style="font-size:1.35rem; font-weight:800;">Available Showtimes</h2>
+    <div class="city-pills" style="margin-bottom:0;">
+      <a href="{{ url_for('movie_detail', movie_id=movie.movie_id) }}" class="btn btn-sm {% if not selected_city %}btn-primary{% else %}btn-secondary{% endif %}">All Cities</a>
+      {% for city in cities %}
+        <a href="{{ url_for('movie_detail', movie_id=movie.movie_id, city=city) }}" class="btn btn-sm {% if selected_city == city %}btn-primary{% else %}btn-secondary{% endif %}">{{ city }}</a>
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if showtimes %}
+    {% for s in showtimes %}
+      <div class="card showtime-card">
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <strong style="font-size:1.08rem;">{{ s.theater_name }}</strong>
+            <span class="badge">{{ s.city }}</span>
+            <span class="badge badge-indigo">{{ s.format }}</span>
+          </div>
+          <div style="color:var(--text-muted); font-size:0.88rem; margin-top:4px;">
+            {{ s.screen_name }} &bull; Date: <strong style="color:var(--text-main);">{{ s.show_date }}</strong> &bull; Time: <strong style="color:var(--gold);">{{ s.show_time }}</strong>
+          </div>
+          <div class="price-pills">
+            <span class="badge">Standard: &#8377;{{ s.price_standard }}</span>
+            <span class="badge">Premium: &#8377;{{ s.price_premium }}</span>
+            <span class="badge badge-gold">Recliner VIP: &#8377;{{ s.price_recliner }}</span>
+          </div>
+        </div>
+
+        <div style="text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:8px;">
+          {% if s.available_seats > 10 %}
+            <span class="badge badge-green">{{ s.available_seats }} Seats Available</span>
+          {% elif s.available_seats > 0 %}
+            <span class="badge badge-gold">Filling Fast: {{ s.available_seats }} Left</span>
+          {% else %}
+            <span class="badge badge-red">Sold Out</span>
+          {% endif %}
+
+          {% if s.available_seats > 0 %}
+            <a href="{{ url_for('seat_selection', showtime_id=s.showtime_id) }}" class="btn btn-primary">
+              Select Seats &rarr;
+            </a>
+          {% else %}
+            <button class="btn btn-secondary" disabled>Housefull</button>
+          {% endif %}
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="card" style="padding:36px; text-align:center;">
+      <h3>No showtimes scheduled for this selection yet</h3>
+      <p style="color:var(--text-muted); margin-top:6px;">Try another city filter or check back soon.</p>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

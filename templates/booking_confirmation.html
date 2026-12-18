@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% block title %}Ticket {{ booking.booking_id }} — Movie Magic{% endblock %}
+
+{% block extra_css %}
+<style>
+  .ticket-wrap {
+    max-width: 760px;
+    margin: 10px auto 0;
+  }
+
+  .ticket-card {
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+
+  .ticket-top {
+    padding: 26px 28px;
+    background: linear-gradient(135deg, #1e1b4b, #4c0519);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .ticket-body {
+    padding: 28px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+
+  .ticket-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .ticket-field label {
+    display: block;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+
+  .ticket-field strong {
+    font-size: 1rem;
+  }
+
+  .qr-box {
+    background: #ffffff;
+    color: #0f172a;
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    border: 2px dashed #cbd5e1;
+  }
+
+  .ticket-footer {
+    border-top: 2px dashed var(--border);
+    padding: 18px 28px;
+    background: rgba(9, 13, 22, 0.45);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  @media (max-width: 680px) {
+    .ticket-body { grid-template-columns: 1fr; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="ticket-wrap">
+  <div class="no-print" style="margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+    <a href="{{ url_for('my_bookings') }}" style="color:var(--text-muted); font-size:0.9rem;">&larr; All My Bookings</a>
+    <div style="display:flex; gap:10px;">
+      <button onclick="window.print()" class="btn btn-secondary btn-sm">&#128424; Print Ticket</button>
+      {% if booking.booking_status == 'CONFIRMED' %}
+        <form method="POST" action="{{ url_for('cancel_booking', booking_id=booking.booking_id) }}" onsubmit="return confirm('Cancel this booking and release your seats?');">
+          <button type="submit" class="btn btn-danger btn-sm">Cancel Booking</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="ticket-card">
+    <div class="ticket-top">
+      <div>
+        <div style="font-size:0.8rem; color:#fde68a; font-weight:700; letter-spacing:0.08em;">MOVIE MAGIC E-TICKET</div>
+        <h1 style="font-size:1.65rem; font-weight:800; margin-top:4px;">{{ booking.movie_title }}</h1>
+        <div style="color:#e2e8f0; font-size:0.9rem;">{{ booking.theater_name }} &bull; {{ booking.screen_name }} ({{ booking.city }})</div>
+      </div>
+      <div style="text-align:right;">
+        {% if booking.booking_status == 'CONFIRMED' %}
+          <span class="badge badge-green" style="font-size:0.85rem; padding:6px 14px;">&#10004; CONFIRMED</span>
+        {% else %}
+          <span class="badge badge-red" style="font-size:0.85rem; padding:6px 14px;">&#10006; CANCELLED</span>
+        {% endif %}
+        <div style="font-size:0.8rem; color:#cbd5e1; margin-top:6px;">ID: <strong>{{ booking.booking_id }}</strong></div>
+      </div>
+    </div>
+
+    <div class="ticket-body">
+      <div class="ticket-grid">
+        <div class="ticket-field">
+          <label>Show Date</label>
+          <strong>{{ booking.show_date }}</strong>
+        </div>
+        <div class="ticket-field">
+          <label>Show Time</label>
+          <strong style="color:var(--gold);">{{ booking.show_time }}</strong>
+        </div>
+        <div class="ticket-field">
+          <label>Seats ({{ booking.seat_count }})</label>
+          <strong>{{ booking.seats | join(', ') }}</strong>
+        </div>
+        <div class="ticket-field">
+          <label>Payment</label>
+          <strong>&#8377;{{ booking.grand_total }} ({{ booking.payment_method }})</strong>
+        </div>
+        <div class="ticket-field">
+          <label>Guest Name</label>
+          <strong>{{ booking.user_name }}</strong>
+        </div>
+        <div class="ticket-field">
+          <label>Amazon SNS Alert</label>
+          {% if booking.sns_notified %}
+            <span class="badge badge-green">Delivered via SNS</span>
+          {% else %}
+            <span class="badge">{{ booking.sns_message_id or 'Simulated' }}</span>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="qr-box">
+        <svg id="ticketQrSvg" width="144" height="144" viewBox="0 0 120 120" style="display:block; margin:0 auto 8px;"></svg>
+        <div style="font-size:0.74rem; font-weight:800; letter-spacing:0.12em;">{{ booking.qr_token }}</div>
+        <div style="font-size:0.7rem; color:#475569;">Scan at cinema entrance</div>
+      </div>
+    </div>
+
+    <div class="ticket-footer">
+      <div style="font-size:0.82rem; color:var(--text-muted);">
+        Ticket Subtotal: &#8377;{{ booking.total_amount }} + Convenience Fee: &#8377;{{ booking.convenience_fee }}
+      </div>
+      <div style="font-size:0.82rem; color:var(--text-muted);">
+        Booked on {{ booking.booked_at[:19].replace('T', ' ') }}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Generate deterministic visual QR-style matrix from booking.qr_token
+  (function renderTicketMatrix() {
+    const token = "{{ booking.qr_token }}";
+    const svg = document.getElementById("ticketQrSvg");
+    if (!svg) return;
+
+    const size = 12;
+    const cell = 10;
+    let seed = 0;
+    for (let i = 0; i < token.length; i++) {
+      seed = (seed * 31 + token.charCodeAt(i)) % 999983;
+    }
+
+    const ns = "http://www.w3.org/2000/svg";
+    function addRect(x, y, w, h, fill) {
+      const r = document.createElementNS(ns, "rect");
+      r.setAttribute("x", x);
+      r.setAttribute("y", y);
+      r.setAttribute("width", w);
+      r.setAttribute("height", h);
+      r.setAttribute("fill", fill);
+      svg.appendChild(r);
+    }
+
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        // Finder corner blocks
+        const isCorner = (r < 3 && c < 3) || (r < 3 && c >= size - 3) || (r >= size - 3 && c < 3);
+        seed = (seed * 48271) % 2147483647;
+        const fill = isCorner || (seed % 2 === 0);
+        if (fill) {
+          addRect(c * cell + 1, r * cell + 1, cell - 1, cell - 1, "#0f172a");
+        }
+      }
+    }
+  })();
+</script>
+{% endblock %}

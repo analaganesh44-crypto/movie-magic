@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Create Account — Movie Magic{% endblock %}
+
+{% block content %}
+<div style="max-width:480px; margin:16px auto;">
+  <div class="card" style="padding:30px;">
+    <h1 style="font-size:1.55rem; font-weight:800; margin-bottom:6px;">Join Movie Magic</h1>
+    <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:22px;">Create your free account for instant smart seat booking.</p>
+
+    <form method="POST" action="{{ url_for('register') }}">
+      <div class="form-group">
+        <label class="form-label" for="full_name">Full Name</label>
+        <input id="full_name" name="full_name" type="text" class="form-control" required placeholder="e.g. Priya Verma" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="email">Email Address</label>
+        <input id="email" name="email" type="email" class="form-control" required placeholder="priya@example.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="phone">Mobile Number (for ticket alerts)</label>
+        <input id="phone" name="phone" type="tel" class="form-control" placeholder="+91 98765 43210" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password">Password (min 6 characters)</label>
+        <input id="password" name="password" type="password" minlength="6" class="form-control" required placeholder="Create a strong password" />
+      </div>
+      <div class="form-group" style="display:flex; align-items:center; gap:8px;">
+        <input id="subscribe_sns" name="subscribe_sns" type="checkbox" checked />
+        <label for="subscribe_sns" style="font-size:0.84rem; color:var(--text-muted);">Subscribe my email to Amazon SNS instant booking alerts (if configured)</label>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%; padding:12px;">Create Account</button>
+    </form>
+
+    <p style="text-align:center; margin-top:18px; font-size:0.88rem; color:var(--text-muted);">
+      Already have an account? <a href="{{ url_for('login') }}" style="color:var(--gold); font-weight:600;">Sign in</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

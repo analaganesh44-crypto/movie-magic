@@ -1,0 +1,402 @@
+{% extends "base.html" %}
+{% block title %}Select Seats — {{ movie.title }} | Movie Magic{% endblock %}
+
+{% block extra_css %}
+<style>
+  .booking-layout {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .smart-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(245, 158, 11, 0.12));
+    border: 1px solid rgba(99, 102, 241, 0.35);
+    border-radius: 14px;
+  }
+
+  .theater-stage {
+    padding: 24px;
+    overflow-x: auto;
+  }
+
+  .screen-arc {
+    max-width: 460px;
+    margin: 0 auto 28px;
+    text-align: center;
+  }
+
+  .screen-glow {
+    height: 10px;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    background: linear-gradient(90deg, transparent, #38bdf8, #818cf8, #38bdf8, transparent);
+    box-shadow: 0 10px 26px rgba(56, 189, 248, 0.45);
+    margin-bottom: 6px;
+  }
+
+  .screen-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  .seat-grid-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 470px;
+    align-items: center;
+  }
+
+  .tier-divider {
+    width: 100%;
+    max-width: 500px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 4px;
+    margin-top: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .seat-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .row-label {
+    width: 22px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  .aisle-gap { width: 22px; }
+
+  .seat-btn {
+    width: 36px;
+    height: 34px;
+    border-radius: 8px 8px 4px 4px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: #1e293b;
+    color: #e2e8f0;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .seat-btn:hover:not(:disabled) {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .seat-btn.tier-recliner {
+    border-color: rgba(245, 158, 11, 0.45);
+    background: rgba(245, 158, 11, 0.1);
+  }
+
+  .seat-btn.tier-premium {
+    border-color: rgba(99, 102, 241, 0.45);
+    background: rgba(99, 102, 241, 0.1);
+  }
+
+  .seat-btn.recommended {
+    box-shadow: 0 0 0 2px #38bdf8;
+  }
+
+  .seat-btn.selected {
+    background: linear-gradient(135deg, #10b981, #059669);
+    border-color: #34d399;
+    color: #ffffff;
+    box-shadow: 0 6px 14px rgba(16, 185, 129, 0.35);
+  }
+
+  .seat-btn.booked {
+    background: rgba(239, 68, 68, 0.18);
+    border-color: rgba(239, 68, 68, 0.35);
+    color: rgba(252, 165, 165, 0.55);
+    cursor: not-allowed;
+    text-decoration: line-through;
+  }
+
+  .legend {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-box { width: 16px; height: 16px; border-radius: 4px; display: inline-block; }
+
+  .summary-card { padding: 24px; position: sticky; top: 88px; }
+  .summary-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.92rem;
+    padding: 7px 0;
+  }
+  .seat-chip {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: rgba(16, 185, 129, 0.18);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: #6ee7b7;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin: 2px;
+  }
+
+  @media (max-width: 960px) {
+    .booking-layout { grid-template-columns: 1fr; }
+    .summary-card { position: static; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+  <div>
+    <a href="{{ url_for('movie_detail', movie_id=movie.movie_id) }}" style="color:var(--text-muted); font-size:0.88rem;">&larr; Back to Showtimes</a>
+    <h1 style="font-size:1.6rem; font-weight:800; margin-top:4px;">{{ movie.title }} <span class="badge badge-indigo">{{ showtime.format }}</span></h1>
+    <p style="color:var(--text-muted); font-size:0.9rem;">
+      {{ showtime.theater_name }} ({{ showtime.screen_name }}, {{ showtime.city }}) &bull; {{ showtime.show_date }} at <strong style="color:var(--gold);">{{ showtime.show_time }}</strong>
+    </p>
+  </div>
+</div>
+
+<div class="smart-bar">
+  <div>
+    <strong style="font-size:0.96rem;">&#10024; Smart Seat Recommendation</strong>
+    <div style="font-size:0.84rem; color:#cbd5e1;">Let Movie Magic automatically pick the best contiguous center seats for your group.</div>
+  </div>
+  <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+    <label for="partySize" style="font-size:0.84rem; font-weight:600;">Tickets:</label>
+    <select id="partySize" class="form-control" style="width:82px; padding:7px 10px;">
+      {% for n in range(1, 7) %}
+        <option value="{{ n }}" {% if n == 2 %}selected{% endif %}>{{ n }}</option>
+      {% endfor %}
+    </select>
+    <button type="button" id="smartPickBtn" class="btn btn-gold btn-sm">Smart Pick Best Seats</button>
+    <button type="button" id="clearSeatsBtn" class="btn btn-secondary btn-sm">Clear</button>
+  </div>
+</div>
+
+<div class="booking-layout">
+  <div class="card theater-stage">
+    <div class="screen-arc">
+      <div class="screen-glow"></div>
+      <div class="screen-label">SCREEN THIS WAY &mdash; ALL EYES HERE</div>
+    </div>
+
+    <div class="seat-grid-wrap" id="seatGrid">
+      {% for row in seat_rows %}
+        {% if row == 'A' %}
+          <div class="tier-divider"><span>Standard Tier</span><span>&#8377;{{ showtime.price_standard }}</span></div>
+        {% elif row == 'C' %}
+          <div class="tier-divider"><span>Premium Center Tier</span><span>&#8377;{{ showtime.price_premium }}</span></div>
+        {% elif row == 'E' %}
+          <div class="tier-divider"><span>Recliner VIP Tier</span><span>&#8377;{{ showtime.price_recliner }}</span></div>
+        {% endif %}
+
+        {% set tier_info = row_tiers[row] %}
+        {% set seat_price = showtime[tier_info[1]] %}
+        <div class="seat-row">
+          <div class="row-label">{{ row }}</div>
+          {% for col in seat_cols %}
+            {% if col == 6 %}<div class="aisle-gap"></div>{% endif %}
+            {% set code = row ~ col %}
+            {% set is_booked = code in showtime.booked_seats %}
+            {% set is_rec = code in recommended_seats %}
+            <button
+              type="button"
+              class="seat-btn {% if row in ['E','F'] %}tier-recliner{% elif row in ['C','D'] %}tier-premium{% endif %} {% if is_booked %}booked{% endif %} {% if is_rec and not is_booked %}recommended{% endif %}"
+              data-seat="{{ code }}"
+              data-price="{{ seat_price }}"
+              data-tier="{{ tier_info[0] }}"
+              {% if is_booked %}disabled title="{{ code }} - Already Booked"{% else %}title="{{ code }} ({{ tier_info[0] }}) - ₹{{ seat_price }}"{% endif %}
+            >
+              {{ code }}
+            </button>
+          {% endfor %}
+          <div class="row-label">{{ row }}</div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="legend">
+      <div class="legend-item"><span class="legend-box" style="background:#1e293b; border:1px solid rgba(148,163,184,0.4);"></span> Available</div>
+      <div class="legend-item"><span class="legend-box" style="background:#10b981;"></span> Selected</div>
+      <div class="legend-item"><span class="legend-box" style="background:rgba(239,68,68,0.28); border:1px solid rgba(239,68,68,0.5);"></span> Booked</div>
+      <div class="legend-item"><span class="legend-box" style="background:#1e293b; box-shadow:0 0 0 2px #38bdf8;"></span> Smart Pick</div>
+    </div>
+  </div>
+
+  <aside class="card summary-card">
+    <h2 style="font-size:1.22rem; font-weight:800; margin-bottom:14px;">Booking Summary</h2>
+
+    <div id="selectedSeatsBox" style="min-height:42px; padding:10px; border-radius:10px; background:var(--bg-surface); border:1px solid var(--border); margin-bottom:16px;">
+      <span style="color:var(--text-muted); font-size:0.86rem;">Tap seats on the map or click "Smart Pick Best Seats".</span>
+    </div>
+
+    <div style="border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:10px 0; margin-bottom:16px;">
+      <div class="summary-line">
+        <span style="color:var(--text-muted);">Tickets (<span id="ticketCount">0</span>)</span>
+        <strong>&#8377;<span id="ticketSubtotal">0</span></strong>
+      </div>
+      <div class="summary-line">
+        <span style="color:var(--text-muted);">Convenience Fee (&#8377;{{ convenience_fee }}/ticket)</span>
+        <strong>&#8377;<span id="feeTotal">0</span></strong>
+      </div>
+      <div class="summary-line" style="font-size:1.1rem; padding-top:10px; border-top:1px dashed var(--border); margin-top:6px;">
+        <strong>Grand Total</strong>
+        <strong style="color:var(--gold);">&#8377;<span id="grandTotal">0</span></strong>
+      </div>
+    </div>
+
+    <form method="POST" action="{{ url_for('seat_selection', showtime_id=showtime.showtime_id) }}" id="bookingForm">
+      <input type="hidden" name="selected_seats" id="selectedSeatsInput" value="" />
+
+      <div class="form-group">
+        <label class="form-label" for="payment_method">Payment Method</label>
+        <select id="payment_method" name="payment_method" class="form-control">
+          <option value="UPI">UPI (GPay / PhonePe / Paytm)</option>
+          <option value="Credit/Debit Card">Credit / Debit Card</option>
+          <option value="Net Banking">Net Banking</option>
+        </select>
+      </div>
+
+      <button type="submit" id="confirmBtn" class="btn btn-primary" style="width:100%; padding:13px;" disabled>
+        Confirm &amp; Pay &#8377;<span id="btnAmount">0</span>
+      </button>
+      <p style="font-size:0.78rem; color:var(--text-muted); margin-top:10px; text-align:center;">
+        Max 6 seats per booking. Instant Amazon SNS notification on confirmation.
+      </p>
+    </form>
+  </aside>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  const feePerTicket = {{ convenience_fee }};
+  const showtimeId = "{{ showtime.showtime_id }}";
+  const seatButtons = document.querySelectorAll(".seat-btn:not(.booked)");
+  const selectedSeats = new Map(); // code -> { price, tier }
+
+  const selectedSeatsBox = document.getElementById("selectedSeatsBox");
+  const selectedSeatsInput = document.getElementById("selectedSeatsInput");
+  const ticketCountEl = document.getElementById("ticketCount");
+  const ticketSubtotalEl = document.getElementById("ticketSubtotal");
+  const feeTotalEl = document.getElementById("feeTotal");
+  const grandTotalEl = document.getElementById("grandTotal");
+  const btnAmountEl = document.getElementById("btnAmount");
+  const confirmBtn = document.getElementById("confirmBtn");
+
+  function renderSummary() {
+    const codes = Array.from(selectedSeats.keys()).sort();
+    selectedSeatsInput.value = codes.join(",");
+
+    let subtotal = 0;
+    selectedSeats.forEach((info) => { subtotal += info.price; });
+    const count = codes.length;
+    const fee = count * feePerTicket;
+    const total = subtotal + fee;
+
+    ticketCountEl.textContent = count;
+    ticketSubtotalEl.textContent = subtotal;
+    feeTotalEl.textContent = fee;
+    grandTotalEl.textContent = total;
+    btnAmountEl.textContent = total;
+    confirmBtn.disabled = count === 0;
+
+    if (count === 0) {
+      selectedSeatsBox.innerHTML = '<span style="color:var(--text-muted); font-size:0.86rem;">Tap seats on the map or click "Smart Pick Best Seats".</span>';
+    } else {
+      selectedSeatsBox.innerHTML = codes.map(code => {
+        const info = selectedSeats.get(code);
+        return `<span class="seat-chip">${code} &bull; ₹${info.price}</span>`;
+      }).join("");
+    }
+  }
+
+  function toggleSeat(btn) {
+    const code = btn.dataset.seat;
+    const price = parseInt(btn.dataset.price, 10);
+    const tier = btn.dataset.tier;
+
+    if (selectedSeats.has(code)) {
+      selectedSeats.delete(code);
+      btn.classList.remove("selected");
+    } else {
+      if (selectedSeats.size >= 6) {
+        alert("You can select up to 6 seats per transaction.");
+        return;
+      }
+      selectedSeats.set(code, { price, tier });
+      btn.classList.add("selected");
+    }
+    renderSummary();
+  }
+
+  seatButtons.forEach((btn) => {
+    btn.addEventListener("click", () => toggleSeat(btn));
+  });
+
+  document.getElementById("clearSeatsBtn").addEventListener("click", () => {
+    selectedSeats.clear();
+    seatButtons.forEach((b) => b.classList.remove("selected"));
+    renderSummary();
+  });
+
+  document.getElementById("smartPickBtn").addEventListener("click", async () => {
+    const count = document.getElementById("partySize").value;
+    try {
+      const resp = await fetch(`/api/recommend-seats/${showtimeId}?count=${count}`);
+      const data = await resp.json();
+      if (!data.recommended_seats || data.recommended_seats.length === 0) {
+        alert("No available seats left to recommend for this showtime.");
+        return;
+      }
+      // Clear previous selection and apply smart picks
+      selectedSeats.clear();
+      seatButtons.forEach((b) => b.classList.remove("selected", "recommended"));
+      data.recommended_seats.forEach((code) => {
+        const btn = document.querySelector(`.seat-btn[data-seat="${code}"]`);
+        if (btn && !btn.disabled) {
+          btn.classList.add("selected", "recommended");
+          selectedSeats.set(code, {
+            price: parseInt(btn.dataset.price, 10),
+            tier: btn.dataset.tier
+          });
+        }
+      });
+      renderSummary();
+    } catch (err) {
+      alert("Could not fetch seat recommendation right now.");
+    }
+  });
+
+  renderSummary();
+</script>
+{% endblock %}

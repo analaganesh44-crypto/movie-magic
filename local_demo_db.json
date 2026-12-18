@@ -1,0 +1,356 @@
+{
+  "users": [
+    {
+      "email": "demo@moviemagic.com",
+      "user_id": "usr-demo-001",
+      "full_name": "Aarav Sharma",
+      "phone": "+919876543210",
+      "password_hash": "scrypt:32768:8:1$r0NJ7hOA2MJQGWsf$41e504735cad06093052bfe13d3362a9107b40e79a5ee2781b3cfba37afb1793d6613afbd19151f16345d71e60725d0488204d6c0a420b859950714667ea5ceb",
+      "role": "customer",
+      "created_at": "2026-12-17T14:58:35.341330"
+    },
+    {
+      "email": "admin@moviemagic.com",
+      "user_id": "usr-admin-001",
+      "full_name": "Theater Admin",
+      "phone": "+919999900000",
+      "password_hash": "scrypt:32768:8:1$dzcRlbzAgsc8dHm3$187410f51066e5e7e8d0b95723aae776d61723e48da8bc08eb87ab0574ac354dc031a1086be949b4663e552f5b6f17b17bf420b470b494d5ad7cbd3712ebe31e",
+      "role": "admin",
+      "created_at": "2026-12-17T14:58:35.341330"
+    },
+    {
+      "email": "charanilpatam@gmail.com",
+      "user_id": "usr-8aa9cc99",
+      "full_name": "charanilpatam",
+      "phone": "9777986809",
+      "password_hash": "scrypt:32768:8:1$nP4GmOYRZQM02SCf$19e016c1eaf6bca903a62c3e6b84333c6944173d5235f2fa0c32d13c186b67d95915298b95ece7d3d42dabaf9a2f4df9131c940eb6fece9e42a023d69437827f",
+      "role": "customer",
+      "created_at": "2026-12-17T15:13:06.949641"
+    }
+  ],
+  "movies": [
+    {
+      "movie_id": "mov-001",
+      "title": "Stellar Horizon",
+      "genre": "Sci-Fi",
+      "language": "English",
+      "duration_mins": 148,
+      "rating": "UA",
+      "imdb_score": "8.9",
+      "release_date": "2026-12-04",
+      "director": "Elena Vance",
+      "cast": [
+        "Liam Mercer",
+        "Anya Kapoor",
+        "Devon Brooks"
+      ],
+      "synopsis": "When a deep-space relay picks up an impossible signal from beyond Saturn, a small crew races against solar storms to unlock humanity's next chapter.",
+      "trailer_badge": "IMAX 3D",
+      "is_featured": true,
+      "poster_url": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20560%27%3E%0A%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%230f172a%27/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%234f46e5%27/%3E%0A%20%20%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%20%20%3CradialGradient%20id%3D%27glow%27%20cx%3D%2750%25%27%20cy%3D%2735%25%27%20r%3D%2755%25%27%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23ffffff%27%20stop-opacity%3D%270.24%27/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23000000%27%20stop-opacity%3D%270.55%27/%3E%0A%20%20%20%20%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%20%20%3C/defs%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%27400%27%20height%3D%27560%27%20fill%3D%27url%28%23bg%29%27/%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%27400%27%20height%3D%27560%27%20fill%3D%27url%28%23glow%29%27/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%27200%27%20cy%3D%27190%27%20r%3D%2792%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.28%29%27%20stroke-width%3D%272%27/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%27200%27%20cy%3D%27190%27%20r%3D%2764%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.10%29%27/%3E%0A%20%20%20%20%20%20%3Cpolygon%20points%3D%27182%2C160%20182%2C220%20232%2C190%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.88%29%27/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2728%27%20y%3D%2728%27%20width%3D%27126%27%20height%3D%2732%27%20rx%3D%2716%27%20fill%3D%27rgba%2815%2C23%2C42%2C0.72%29%27/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%2791%27%20y%3D%2749%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2713%27%20font-weight%3D%27700%27%20fill%3D%27%23f8fafc%27%20text-anchor%3D%27middle%27%3EIMAX%203D%3C/text%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%27200%27%20y%3D%27370%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2714%27%20font-weight%3D%27600%27%20letter-spacing%3D%273%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.85%29%27%20text-anchor%3D%27middle%27%3ESCI-FI%20ADVENTURE%3C/text%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%27200%27%20y%3D%27422%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2732%27%20font-weight%3D%27800%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3EStellar%20Horizon%3C/text%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%27200%27%20y%3D%27462%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2730%27%20font-weight%3D%27800%27%20fill%3D%27%23fde68a%27%20text-anchor%3D%27middle%27%3E%3C/text%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%2770%27%20y1%3D%27492%27%20x2%3D%27330%27%20y2%3D%27492%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.28%29%27%20stroke-width%3D%271.5%27/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%27200%27%20y%3D%27524%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2713%27%20font-weight%3D%27600%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.8%29%27%20text-anchor%3D%27middle%27%3EMOVIE%20MAGIC%20CINEMAS%3C/text%3E%0A%20%20%20%20%3C/svg%3E"
+    },
+    {
+      "movie_id": "mov-002",
+      "title": "Midnight Monsoon",
+      "genre": "Thriller",
+      "language": "Hindi",
+      "duration_mins": 134,
+      "rating": "UA",
+      "imdb_score": "8.5",
+      "release_date": "2026-11-27",
+      "director": "Rohan Deshmukh",
+      "cast": [
+        "Vikram Sen",
+        "Meera Nair",
+        "Kabir Roy"
+      ],
+      "synopsis": "During a relentless Mumbai downpour, an ethical hacker uncovers a live heist unfolding across the city's smart-grid traffic network.",
+      "trailer_badge": "Dolby Atmos",
+      "is_featured": true,
+      "poster_url": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20560%27%3E%0A%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23111827%27/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23be123c%27/%3E%0A%20%20%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%20%20%3CradialGradient%20id%3D%27glow%27%20cx%3D%2750%25%27%20cy%3D%2735%25%27%20r%3D%2755%25%27%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23ffffff%27%20stop-opacity%3D%270.24%27/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23000000%27%20stop-opacity%3D%270.55%27/%3E%0A%20%20%20%20%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%20%20%3C/defs%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%27400%27%20height%3D%27560%27%20fill%3D%27url%28%23bg%29%27/%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%27400%27%20height%3D%27560%27%20fill%3D%27url%28%23glow%29%27/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%27200%27%20cy%3D%27190%27%20r%3D%2792%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.28%29%27%20stroke-width%3D%272%27/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%27200%27%20cy%3D%27190%27%20r%3D%2764%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.10%29%27/%3E%0A%20%20%20%20%20%20%3Cpolygon%20points%3D%27182%2C160%20182%2C220%20232%2C190%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.88%29%27/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2728%27%20y%3D%2728%27%20width%3D%27126%27%20height%3D%2732%27%20rx%3D%2716%27%20fill%3D%27rgba%2815%2C23%2C42%2C0.72%29%27/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%2791%27%20y%3D%2749%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2713%27%20font-weight%3D%27700%27%20fill%3D%27%23f8fafc%27%20text-anchor%3D%27middle%27%3EDOLBY%20ATMOS%3C/text%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%27200%27%20y%3D%27370%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2714%27%20font-weight%3D%27600%27%20letter-spacing%3D%273%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.85%29%27%20text-anchor%3D%27middle%27%3ECRIME%20THRILLER%3C/text%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%27200%27%20y%3D%27422%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2732%27%20font-weight%3D%27800%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3EMidnight%20Monsoon%3C/text%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%27200%27%20y%3D%27462%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2730%27%20font-weight%3D%27800%27%20fill%3D%27%23fde68a%27%20text-anchor%3D%27middle%27%3E%3C/text%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%2770%27%20y1%3D%27492%27%20x2%3D%27330%27%20y2%3D%27492%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.28%29%27%20stroke-width%3D%271.5%27/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%27200%27%20y%3D%27524%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2713%27%20font-weight%3D%27600%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.8%29%27%20text-anchor%3D%27middle%27%3EMOVIE%20MAGIC%20CINEMAS%3C/text%3E%0A%20%20%20%20%3C/svg%3E"
+    },
+    {
+      "movie_id": "mov-003",
+      "title": "Neon Samurai",
+      "genre": "Action",
+      "language": "English",
+      "duration_mins": 142,
+      "rating": "A",
+      "imdb_score": "8.7",
+      "release_date": "2026-12-11",
+      "director": "Kenji Takahashi",
+      "cast": [
+        "Hiroshi Sato",
+        "Maya Lin",
+        "Lucas Thorne"
+      ],
+      "synopsis": "In a cybernetic metropolis, a retired blade-smith steps out of the shadows to protect a young AI architect from corporate syndicates.",
+      "trailer_badge": "4DX",
+      "is_featured": true,
+      "poster_url": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20560%27%3E%0A%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%231e1b4b%27/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23db2777%27/%3E%0A%20%20%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%20%20%3CradialGradient%20id%3D%27glow%27%20cx%3D%2750%25%27%20cy%3D%2735%25%27%20r%3D%2755%25%27%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23ffffff%27%20stop-opacity%3D%270.24%27/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23000000%27%20stop-opacity%3D%270.55%27/%3E%0A%20%20%20%20%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%20%20%3C/defs%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%27400%27%20height%3D%27560%27%20fill%3D%27url%28%23bg%29%27/%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%27400%27%20height%3D%27560%27%20fill%3D%27url%28%23glow%29%27/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%27200%27%20cy%3D%27190%27%20r%3D%2792%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.28%29%27%20stroke-width%3D%272%27/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%27200%27%20cy%3D%27190%27%20r%3D%2764%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.10%29%27/%3E%0A%20%20%20%20%20%20%3Cpolygon%20points%3D%27182%2C160%20182%2C220%20232%2C190%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.88%29%27/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2728%27%20y%3D%2728%27%20width%3D%27126%27%20height%3D%2732%27%20rx%3D%2716%27%20fill%3D%27rgba%2815%2C23%2C42%2C0.72%29%27/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%2791%27%20y%3D%2749%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2713%27%20font-weight%3D%27700%27%20fill%3D%27%23f8fafc%27%20text-anchor%3D%27middle%27%3E4DX%20EXPERIENCE%3C/text%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%27200%27%20y%3D%27370%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2714%27%20font-weight%3D%27600%27%20letter-spacing%3D%273%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.85%29%27%20text-anchor%3D%27middle%27%3ECYBER%20ACTION%3C/text%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%27200%27%20y%3D%27422%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2732%27%20font-weight%3D%27800%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3ENeon%20Samurai%3C/text%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%27200%27%20y%3D%27462%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2730%27%20font-weight%3D%27800%27%20fill%3D%27%23fde68a%27%20text-anchor%3D%27middle%27%3E%3C/text%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%2770%27%20y1%3D%27492%27%20x2%3D%27330%27%20y2%3D%27492%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.28%29%27%20stroke-width%3D%271.5%27/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%27200%27%20y%3D%27524%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2713%27%20font-weight%3D%27600%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.8%29%27%20text-anchor%3D%27middle%27%3EMOVIE%20MAGIC%20CINEMAS%3C/text%3E%0A%20%20%20%20%3C/svg%3E"
+    },
+    {
+      "movie_id": "mov-004",
+      "title": "The Grand Symphony",
+      "genre": "Drama",
+      "language": "English",
+      "duration_mins": 126,
+      "rating": "U",
+      "imdb_score": "8.3",
+      "release_date": "2026-11-18",
+      "director": "Clara Moreau",
+      "cast": [
+        "Julian Vance",
+        "Nora Sterling",
+        "Arjun Rao"
+      ],
+      "synopsis": "A prodigy cellist and a street percussionist unite to save a century-old concert hall with one unforgettable benefit performance.",
+      "trailer_badge": "2D Laser",
+      "is_featured": false,
+      "poster_url": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20560%27%3E%0A%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%231e293b%27/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23d97706%27/%3E%0A%20%20%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%20%20%3CradialGradient%20id%3D%27glow%27%20cx%3D%2750%25%27%20cy%3D%2735%25%27%20r%3D%2755%25%27%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23ffffff%27%20stop-opacity%3D%270.24%27/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23000000%27%20stop-opacity%3D%270.55%27/%3E%0A%20%20%20%20%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%20%20%3C/defs%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%27400%27%20height%3D%27560%27%20fill%3D%27url%28%23bg%29%27/%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%27400%27%20height%3D%27560%27%20fill%3D%27url%28%23glow%29%27/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%27200%27%20cy%3D%27190%27%20r%3D%2792%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.28%29%27%20stroke-width%3D%272%27/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%27200%27%20cy%3D%27190%27%20r%3D%2764%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.10%29%27/%3E%0A%20%20%20%20%20%20%3Cpolygon%20points%3D%27182%2C160%20182%2C220%20232%2C190%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.88%29%27/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2728%27%20y%3D%2728%27%20width%3D%27126%27%20height%3D%2732%27%20rx%3D%2716%27%20fill%3D%27rgba%2815%2C23%2C42%2C0.72%29%27/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%2791%27%20y%3D%2749%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2713%27%20font-weight%3D%27700%27%20fill%3D%27%23f8fafc%27%20text-anchor%3D%27middle%27%3ELASER%202D%3C/text%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%27200%27%20y%3D%27370%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2714%27%20font-weight%3D%27600%27%20letter-spacing%3D%273%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.85%29%27%20text-anchor%3D%27middle%27%3EMUSICAL%20DRAMA%3C/text%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%27200%27%20y%3D%27422%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2732%27%20font-weight%3D%27800%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3EThe%20Grand%3C/text%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%27200%27%20y%3D%27462%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2730%27%20font-weight%3D%27800%27%20fill%3D%27%23fde68a%27%20text-anchor%3D%27middle%27%3ESymphony%3C/text%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%2770%27%20y1%3D%27492%27%20x2%3D%27330%27%20y2%3D%27492%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.28%29%27%20stroke-width%3D%271.5%27/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%27200%27%20y%3D%27524%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2713%27%20font-weight%3D%27600%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.8%29%27%20text-anchor%3D%27middle%27%3EMOVIE%20MAGIC%20CINEMAS%3C/text%3E%0A%20%20%20%20%3C/svg%3E"
+    },
+    {
+      "movie_id": "mov-005",
+      "title": "Deccan Express",
+      "genre": "Comedy",
+      "language": "Telugu",
+      "duration_mins": 138,
+      "rating": "U",
+      "imdb_score": "8.4",
+      "release_date": "2026-12-01",
+      "director": "Sai Kiran",
+      "cast": [
+        "Karthik Reddy",
+        "Divya Sharma",
+        "Brahmanand Rao"
+      ],
+      "synopsis": "Three childhood friends board an overnight train with the wrong wedding suitcase, sparking hilarious chaos from Hyderabad to Bengaluru.",
+      "trailer_badge": "Dolby 7.1",
+      "is_featured": false,
+      "poster_url": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20560%27%3E%0A%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23064e3b%27/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23059669%27/%3E%0A%20%20%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%20%20%3CradialGradient%20id%3D%27glow%27%20cx%3D%2750%25%27%20cy%3D%2735%25%27%20r%3D%2755%25%27%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23ffffff%27%20stop-opacity%3D%270.24%27/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23000000%27%20stop-opacity%3D%270.55%27/%3E%0A%20%20%20%20%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%20%20%3C/defs%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%27400%27%20height%3D%27560%27%20fill%3D%27url%28%23bg%29%27/%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%27400%27%20height%3D%27560%27%20fill%3D%27url%28%23glow%29%27/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%27200%27%20cy%3D%27190%27%20r%3D%2792%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.28%29%27%20stroke-width%3D%272%27/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%27200%27%20cy%3D%27190%27%20r%3D%2764%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.10%29%27/%3E%0A%20%20%20%20%20%20%3Cpolygon%20points%3D%27182%2C160%20182%2C220%20232%2C190%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.88%29%27/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2728%27%20y%3D%2728%27%20width%3D%27126%27%20height%3D%2732%27%20rx%3D%2716%27%20fill%3D%27rgba%2815%2C23%2C42%2C0.72%29%27/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%2791%27%20y%3D%2749%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2713%27%20font-weight%3D%27700%27%20fill%3D%27%23f8fafc%27%20text-anchor%3D%27middle%27%3EDOLBY%207.1%3C/text%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%27200%27%20y%3D%27370%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2714%27%20font-weight%3D%27600%27%20letter-spacing%3D%273%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.85%29%27%20text-anchor%3D%27middle%27%3EFAMILY%20COMEDY%3C/text%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%27200%27%20y%3D%27422%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2732%27%20font-weight%3D%27800%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3EDeccan%20Express%3C/text%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%27200%27%20y%3D%27462%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2730%27%20font-weight%3D%27800%27%20fill%3D%27%23fde68a%27%20text-anchor%3D%27middle%27%3E%3C/text%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%2770%27%20y1%3D%27492%27%20x2%3D%27330%27%20y2%3D%27492%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.28%29%27%20stroke-width%3D%271.5%27/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%27200%27%20y%3D%27524%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2713%27%20font-weight%3D%27600%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.8%29%27%20text-anchor%3D%27middle%27%3EMOVIE%20MAGIC%20CINEMAS%3C/text%3E%0A%20%20%20%20%3C/svg%3E"
+    },
+    {
+      "movie_id": "mov-006",
+      "title": "Chrono Vault",
+      "genre": "Mystery",
+      "language": "Tamil",
+      "duration_mins": 150,
+      "rating": "UA",
+      "imdb_score": "8.6",
+      "release_date": "2026-12-08",
+      "director": "Aravind Krishnan",
+      "cast": [
+        "Siddharth Menon",
+        "Keerthi Rajan",
+        "Prakash Verma"
+      ],
+      "synopsis": "An archivist discovers blueprints inside an ancient temple vault that predict modern-day events down to the exact minute.",
+      "trailer_badge": "IMAX 2D",
+      "is_featured": false,
+      "poster_url": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20560%27%3E%0A%20%20%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%20%20%3ClinearGradient%20id%3D%27bg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23311042%27/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%237c3aed%27/%3E%0A%20%20%20%20%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%20%20%20%20%3CradialGradient%20id%3D%27glow%27%20cx%3D%2750%25%27%20cy%3D%2735%25%27%20r%3D%2755%25%27%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%270%25%27%20stop-color%3D%27%23ffffff%27%20stop-opacity%3D%270.24%27/%3E%0A%20%20%20%20%20%20%20%20%20%20%3Cstop%20offset%3D%27100%25%27%20stop-color%3D%27%23000000%27%20stop-opacity%3D%270.55%27/%3E%0A%20%20%20%20%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%20%20%3C/defs%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%27400%27%20height%3D%27560%27%20fill%3D%27url%28%23bg%29%27/%3E%0A%20%20%20%20%20%20%3Crect%20width%3D%27400%27%20height%3D%27560%27%20fill%3D%27url%28%23glow%29%27/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%27200%27%20cy%3D%27190%27%20r%3D%2792%27%20fill%3D%27none%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.28%29%27%20stroke-width%3D%272%27/%3E%0A%20%20%20%20%20%20%3Ccircle%20cx%3D%27200%27%20cy%3D%27190%27%20r%3D%2764%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.10%29%27/%3E%0A%20%20%20%20%20%20%3Cpolygon%20points%3D%27182%2C160%20182%2C220%20232%2C190%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.88%29%27/%3E%0A%20%20%20%20%20%20%3Crect%20x%3D%2728%27%20y%3D%2728%27%20width%3D%27126%27%20height%3D%2732%27%20rx%3D%2716%27%20fill%3D%27rgba%2815%2C23%2C42%2C0.72%29%27/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%2791%27%20y%3D%2749%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2713%27%20font-weight%3D%27700%27%20fill%3D%27%23f8fafc%27%20text-anchor%3D%27middle%27%3EIMAX%202D%3C/text%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%27200%27%20y%3D%27370%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2714%27%20font-weight%3D%27600%27%20letter-spacing%3D%273%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.85%29%27%20text-anchor%3D%27middle%27%3ESCI-FI%20MYSTERY%3C/text%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%27200%27%20y%3D%27422%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2732%27%20font-weight%3D%27800%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3EChrono%20Vault%3C/text%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%27200%27%20y%3D%27462%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2730%27%20font-weight%3D%27800%27%20fill%3D%27%23fde68a%27%20text-anchor%3D%27middle%27%3E%3C/text%3E%0A%20%20%20%20%20%20%3Cline%20x1%3D%2770%27%20y1%3D%27492%27%20x2%3D%27330%27%20y2%3D%27492%27%20stroke%3D%27rgba%28255%2C255%2C255%2C0.28%29%27%20stroke-width%3D%271.5%27/%3E%0A%20%20%20%20%20%20%3Ctext%20x%3D%27200%27%20y%3D%27524%27%20font-family%3D%27Segoe%20UI%2CArial%2Csans-serif%27%20font-size%3D%2713%27%20font-weight%3D%27600%27%20fill%3D%27rgba%28255%2C255%2C255%2C0.8%29%27%20text-anchor%3D%27middle%27%3EMOVIE%20MAGIC%20CINEMAS%3C/text%3E%0A%20%20%20%20%3C/svg%3E"
+    }
+  ],
+  "showtimes": [
+    {
+      "showtime_id": "show-101",
+      "movie_id": "mov-001",
+      "theater_name": "PVR ICON: Orion Mall",
+      "screen_name": "Screen 1 - IMAX",
+      "city": "Bengaluru",
+      "show_date": "2026-12-17",
+      "show_time": "06:30 PM",
+      "format": "IMAX 3D",
+      "price_standard": 280,
+      "price_premium": 450,
+      "price_recliner": 700,
+      "booked_seats": [
+        "C4",
+        "C5",
+        "D5",
+        "D6"
+      ],
+      "total_seats": 60
+    },
+    {
+      "showtime_id": "show-102",
+      "movie_id": "mov-001",
+      "theater_name": "INOX Laserplex",
+      "screen_name": "Audi 2 - Laser",
+      "city": "Mumbai",
+      "show_date": "2026-12-17",
+      "show_time": "09:15 PM",
+      "format": "IMAX 3D",
+      "price_standard": 300,
+      "price_premium": 480,
+      "price_recliner": 750,
+      "booked_seats": [
+        "A3",
+        "A4",
+        "E5"
+      ],
+      "total_seats": 60
+    },
+    {
+      "showtime_id": "show-103",
+      "movie_id": "mov-001",
+      "theater_name": "AMB Cinemas",
+      "screen_name": "Screen 4 - Dolby",
+      "city": "Hyderabad",
+      "show_date": "2026-12-18",
+      "show_time": "04:00 PM",
+      "format": "2D",
+      "price_standard": 220,
+      "price_premium": 360,
+      "price_recliner": 600,
+      "booked_seats": [
+        "B2",
+        "B3"
+      ],
+      "total_seats": 60
+    },
+    {
+      "showtime_id": "show-201",
+      "movie_id": "mov-002",
+      "theater_name": "PVR Phoenix Marketcity",
+      "screen_name": "Screen 3 - Atmos",
+      "city": "Mumbai",
+      "show_date": "2026-12-17",
+      "show_time": "07:00 PM",
+      "format": "Dolby Atmos",
+      "price_standard": 250,
+      "price_premium": 400,
+      "price_recliner": 650,
+      "booked_seats": [
+        "C10",
+        "C9",
+        "D4",
+        "D5",
+        "D6",
+        "D9"
+      ],
+      "total_seats": 60
+    },
+    {
+      "showtime_id": "show-202",
+      "movie_id": "mov-002",
+      "theater_name": "Cinepolis Nexus",
+      "screen_name": "Audi 1",
+      "city": "Bengaluru",
+      "show_date": "2026-12-18",
+      "show_time": "08:30 PM",
+      "format": "2D",
+      "price_standard": 240,
+      "price_premium": 380,
+      "price_recliner": 620,
+      "booked_seats": [
+        "C1",
+        "C2"
+      ],
+      "total_seats": 60
+    },
+    {
+      "showtime_id": "show-301",
+      "movie_id": "mov-003",
+      "theater_name": "PVR 4DX Vega City",
+      "screen_name": "4DX Motion Screen",
+      "city": "Bengaluru",
+      "show_date": "2026-12-17",
+      "show_time": "08:00 PM",
+      "format": "4DX",
+      "price_standard": 350,
+      "price_premium": 520,
+      "price_recliner": 780,
+      "booked_seats": [
+        "D3",
+        "D4",
+        "E4",
+        "E5"
+      ],
+      "total_seats": 60
+    },
+    {
+      "showtime_id": "show-401",
+      "movie_id": "mov-004",
+      "theater_name": "INOX Garuda Mall",
+      "screen_name": "Screen 2",
+      "city": "Bengaluru",
+      "show_date": "2026-12-18",
+      "show_time": "05:15 PM",
+      "format": "2D",
+      "price_standard": 200,
+      "price_premium": 340,
+      "price_recliner": 550,
+      "booked_seats": [
+        "B5",
+        "B6"
+      ],
+      "total_seats": 60
+    },
+    {
+      "showtime_id": "show-501",
+      "movie_id": "mov-005",
+      "theater_name": "Prasads Multiplex",
+      "screen_name": "Screen 5 - PCX",
+      "city": "Hyderabad",
+      "show_date": "2026-12-17",
+      "show_time": "07:45 PM",
+      "format": "2D",
+      "price_standard": 210,
+      "price_premium": 350,
+      "price_recliner": 580,
+      "booked_seats": [
+        "C6",
+        "C7"
+      ],
+      "total_seats": 60
+    },
+    {
+      "showtime_id": "show-601",
+      "movie_id": "mov-006",
+      "theater_name": "Sathyam Cinemas",
+      "screen_name": "Main Screen - IMAX",
+      "city": "Chennai",
+      "show_date": "2026-12-19",
+      "show_time": "06:45 PM",
+      "format": "IMAX 2D",
+      "price_standard": 240,
+      "price_premium": 390,
+      "price_recliner": 640,
+      "booked_seats": [
+        "D5",
+        "D6"
+      ],
+      "total_seats": 60
+    }
+  ],
+  "bookings": [
+    {
+      "booking_id": "MM-20261217-7B05AD",
+      "user_email": "charanilpatam@gmail.com",
+      "user_name": "charanilpatam",
+      "movie_id": "mov-002",
+      "movie_title": "Midnight Monsoon",
+      "showtime_id": "show-201",
+      "theater_name": "PVR Phoenix Marketcity",
+      "screen_name": "Screen 3 - Atmos",
+      "city": "Mumbai",
+      "show_date": "2026-12-17",
+      "show_time": "07:00 PM",
+      "seats": [
+        "C10",
+        "C9",
+        "D9"
+      ],
+      "seat_count": 3,
+      "total_amount": 1200,
+      "convenience_fee": 75,
+      "grand_total": 1275,
+      "payment_method": "UPI",
+      "booking_status": "CONFIRMED",
+      "qr_token": "4F0E67948B53",
+      "sns_notified": false,
+      "sns_message_id": "SNS_TOPIC_ARN not configured (simulated locally)",
+      "booked_at": "2026-12-17T15:13:32.160579"
+    }
+  ]
+}

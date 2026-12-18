@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}My Tickets — Movie Magic{% endblock %}
+
+{% block content %}
+<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:22px;">
+  <div>
+    <h1 style="font-size:1.7rem; font-weight:800;">My Movie Tickets</h1>
+    <p style="color:var(--text-muted); font-size:0.9rem;">All reservations linked to {{ current_user.email }}</p>
+  </div>
+  <a href="{{ url_for('movies_catalog') }}" class="btn btn-primary btn-sm">+ Book New Ticket</a>
+</div>
+
+{% if bookings %}
+  <div style="display:flex; flex-direction:column; gap:14px;">
+    {% for b in bookings %}
+      <div class="card" style="padding:20px 22px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+        <div>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px;">
+            <strong style="font-size:1.12rem;">{{ b.movie_title }}</strong>
+            {% if b.booking_status == 'CONFIRMED' %}
+              <span class="badge badge-green">CONFIRMED</span>
+            {% else %}
+              <span class="badge badge-red">CANCELLED</span>
+            {% endif %}
+            <span class="badge">{{ b.booking_id }}</span>
+          </div>
+          <div style="color:var(--text-muted); font-size:0.88rem;">
+            {{ b.theater_name }} ({{ b.city }}) &bull; <strong>{{ b.show_date }}</strong> at <strong style="color:var(--gold);">{{ b.show_time }}</strong>
+          </div>
+          <div style="font-size:0.86rem; margin-top:6px;">
+            Seats: <strong>{{ b.seats | join(', ') }}</strong> &bull; Total: <strong>&#8377;{{ b.grand_total }}</strong>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; align-items:center;">
+          <a href="{{ url_for('booking_confirmation', booking_id=b.booking_id) }}" class="btn btn-secondary btn-sm">View Digital Pass &rarr;</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card" style="padding:46px; text-align:center;">
+    <h3>You haven't booked any tickets yet</h3>
+    <p style="color:var(--text-muted); margin:8px 0 18px;">Explore movies playing near you and pick the best seats in seconds.</p>
+    <a href="{{ url_for('movies_catalog') }}" class="btn btn-primary">Browse Movies</a>
+  </div>
+{% endif %}
+{% endblock %}

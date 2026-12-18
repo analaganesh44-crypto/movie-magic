@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}Movies Catalog — Movie Magic{% endblock %}
+
+{% block extra_css %}
+<style>
+  .filter-bar {
+    padding: 20px;
+    margin-bottom: 26px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr auto auto;
+    gap: 12px;
+    align-items: end;
+  }
+  @media (max-width: 920px) {
+    .filter-bar { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .filter-bar { grid-template-columns: 1fr; }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div style="margin-bottom:20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+  <div>
+    <h1 style="font-size:1.75rem; font-weight:800;">Browse Movies</h1>
+    <p style="color:var(--text-muted); font-size:0.92rem;">Showing {{ movies|length }} movie(s) matching your filters</p>
+  </div>
+</div>
+
+<form method="GET" action="{{ url_for('movies_catalog') }}" class="card filter-bar">
+  <div>
+    <label class="form-label" for="q">Search</label>
+    <input id="q" name="q" value="{{ selected.q }}" class="form-control" placeholder="Title, actor, director..." />
+  </div>
+  <div>
+    <label class="form-label" for="city">City</label>
+    <select id="city" name="city" class="form-control">
+      <option value="">All Cities</option>
+      {% for c in cities %}
+        <option value="{{ c }}" {% if selected.city == c %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label class="form-label" for="genre">Genre</label>
+    <select id="genre" name="genre" class="form-control">
+      <option value="">All Genres</option>
+      {% for g in genres %}
+        <option value="{{ g }}" {% if selected.genre == g %}selected{% endif %}>{{ g }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label class="form-label" for="language">Language</label>
+    <select id="language" name="language" class="form-control">
+      <option value="">All Languages</option>
+      {% for l in languages %}
+        <option value="{{ l }}" {% if selected.language == l %}selected{% endif %}>{{ l }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button type="submit" class="btn btn-primary" style="height:44px;">Apply</button>
+  <a href="{{ url_for('movies_catalog') }}" class="btn btn-secondary" style="height:44px;">Reset</a>
+</form>
+
+{% if movies %}
+  <div class="movies-grid">
+    {% for movie in movies %}
+      <article class="movie-card">
+        <a href="{{ url_for('movie_detail', movie_id=movie.movie_id) }}" class="movie-poster-wrap">
+          <img src="{{ movie.poster_url }}" alt="{{ movie.title }}" />
+          <span class="movie-rating-float">&#9733; {{ movie.imdb_score }}</span>
+        </a>
+        <div class="movie-body">
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span class="badge badge-gold">{{ movie.trailer_badge }}</span>
+            <span class="badge">{{ movie.rating }}</span>
+          </div>
+          <a href="{{ url_for('movie_detail', movie_id=movie.movie_id) }}" class="movie-title">{{ movie.title }}</a>
+          <div class="movie-meta">{{ movie.genre }} &bull; {{ movie.language }} &bull; {{ movie.duration_mins }} mins</div>
+          <p style="font-size:0.82rem; color:var(--text-muted); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
+            {{ movie.synopsis }}
+          </p>
+          <div style="margin-top:auto; padding-top:8px;">
+            <a href="{{ url_for('movie_detail', movie_id=movie.movie_id) }}" class="btn btn-primary btn-sm" style="width:100%;">Select Showtime</a>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card" style="padding:42px; text-align:center;">
+    <h3>No movies match your filters</h3>
+    <p style="color:var(--text-muted); margin:8px 0 18px;">Try clearing one of the filters to see all available titles.</p>
+    <a href="{{ url_for('movies_catalog') }}" class="btn btn-primary">Show All Movies</a>
+  </div>
+{% endif %}
+{% endblock %}
